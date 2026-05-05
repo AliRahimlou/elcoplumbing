@@ -118,15 +118,21 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <main>
-        <section className="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 text-white py-16 px-4">
+        <section
+          className="bg-navy text-white py-16 px-4"
+          style={{
+            background:
+              "linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-mid) 68%, #041126 100%)",
+          }}
+        >
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-3xl md:text-5xl font-bold mb-4">{service.h1}</h1>
-            <p className="text-xl text-blue-100 mb-6">
+            <p className="text-xl text-text-muted-inv mb-6">
               ELCO Plumbing — Licensed & Insured
             </p>
             <a
               href="tel:+16787721218"
-              className="inline-block bg-yellow-500 hover:bg-yellow-400 text-black font-bold py-3 px-8 rounded-lg text-xl transition-colors"
+              className="inline-block bg-copper hover:bg-copper-hover text-white font-bold py-3 px-8 rounded-lg text-xl transition-colors"
             >
               Call Now: (678) 772-1218
             </a>
@@ -135,26 +141,26 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
         <section className="py-16 px-4">
           <div className="max-w-3xl mx-auto">
-            <p className="text-lg text-gray-700 leading-relaxed mb-8">{service.content}</p>
-            <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
-              <h2 className="text-xl font-bold text-blue-900 mb-2">Why Choose ELCO Plumbing?</h2>
-              <ul className="space-y-2 text-gray-700">
-                <li>✅ Licensed & insured plumbers</li>
-                <li>✅ Upfront pricing — no hidden fees</li>
-                <li>✅ Same-day service available</li>
-                <li>✅ Satisfaction guaranteed</li>
-                <li>✅ Serving 50-mile radius from Marietta, GA</li>
+            <p className="text-lg text-text-body leading-relaxed mb-8">{service.content}</p>
+            <div className="bg-copper-light border border-border rounded-lg p-6 mb-8">
+              <h2 className="text-xl font-bold text-navy mb-2">Why Choose ELCO Plumbing?</h2>
+              <ul className="list-disc space-y-2 pl-5 text-text-body">
+                <li>Licensed & insured plumbers</li>
+                <li>Upfront pricing with no hidden fees</li>
+                <li>Same-day service available</li>
+                <li>Satisfaction guaranteed</li>
+                <li>Serving a 50-mile radius from Marietta, GA</li>
               </ul>
             </div>
           </div>
         </section>
 
-        <section className="py-16 px-4 bg-gray-50" id="get-quote">
+        <section className="py-16 px-4 bg-off-white" id="get-quote">
           <div className="max-w-2xl mx-auto">
             <h2 className="text-3xl font-bold text-center mb-4">
               Get a Free {service.title.split(" Marietta")[0]} Quote
             </h2>
-            <p className="text-gray-600 text-center mb-8">
+            <p className="text-text-body text-center mb-8">
               Fill out the form below for a free estimate.
             </p>
             <LeadForm />

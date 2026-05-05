@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
   if (!city) return { title: "Plumber Not Found" };
 
   return {
-    title: `Plumber in ${city.name}, GA | ELCO Plumbing Plumbing | Licensed & Insured`,
+    title: `Plumber in ${city.name}, GA | ELCO Plumbing | Licensed & Insured`,
     description: `Need a plumber in ${city.name}, GA? ELCO Plumbing provides expert plumbing repair, drain cleaning, water heater service & emergency plumbing in ${city.name} and ${city.county}. Call (678) 772-1218!`,
     keywords: [
       `plumber ${city.name} GA`,
@@ -68,7 +68,7 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
       `${city.county} plumber`,
     ],
     openGraph: {
-      title: `#1 Plumber in ${city.name}, GA | ELCO Plumbing Plumbing`,
+      title: `#1 Plumber in ${city.name}, GA | ELCO Plumbing`,
       description: `Expert plumbing services in ${city.name}, GA. Emergency plumbing, drain cleaning, water heater repair. Licensed & insured. Call (678) 772-1218.`,
     },
   };
@@ -171,22 +171,28 @@ export default async function CityPlumberPage({ params }: { params: Promise<{ ci
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <main>
         {/* Hero */}
-        <section className="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 text-white py-20 px-4">
+        <section
+          className="bg-navy text-white py-20 px-4"
+          style={{
+            background:
+              "linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-mid) 68%, #041126 100%)",
+          }}
+        >
           <div className="max-w-6xl mx-auto text-center">
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
               #1 Plumber in {city.name}, GA
             </h1>
-            <p className="text-xl md:text-2xl mb-4 text-blue-100 max-w-3xl mx-auto">
+            <p className="text-xl md:text-2xl mb-4 text-text-muted-inv max-w-3xl mx-auto">
               ELCO Plumbing — Your trusted licensed plumber serving {city.name}, {city.county} and surrounding areas.
             </p>
-            <p className="text-lg mb-8 text-blue-200">
+            <p className="text-lg mb-8 text-text-muted-inv/80">
               Just {city.distance} miles from our headquarters — fast response guaranteed!
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="tel:+16787721218" className="bg-yellow-500 hover:bg-yellow-400 text-black font-bold py-4 px-8 rounded-lg text-xl transition-colors shadow-lg">
+              <a href="tel:+16787721218" className="bg-copper hover:bg-copper-hover text-white font-bold py-4 px-8 rounded-lg text-xl transition-colors shadow-lg">
                 Call Now: (678) 772-1218
               </a>
-              <a href="#get-quote" className="bg-white hover:bg-gray-100 text-blue-900 font-bold py-4 px-8 rounded-lg text-xl transition-colors shadow-lg">
+              <a href="#get-quote" className="bg-white hover:bg-copper-light text-navy font-bold py-4 px-8 rounded-lg text-xl transition-colors shadow-lg">
                 Get a Free Quote
               </a>
             </div>
@@ -199,7 +205,7 @@ export default async function CityPlumberPage({ params }: { params: Promise<{ ci
             <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
               Plumbing Services in {city.name}, GA
             </h2>
-            <p className="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
+            <p className="text-text-body text-center mb-12 max-w-2xl mx-auto">
               ELCO Plumbing provides complete plumbing services for homes and businesses in {city.name}, {city.county}. Licensed, insured, and ready to help.
             </p>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -211,9 +217,9 @@ export default async function CityPlumberPage({ params }: { params: Promise<{ ci
                 { title: `Pipe Repair in ${city.name}`, desc: `Fix leaky, broken, or corroded pipes in ${city.name}, GA. Complete re-piping services for older ${city.county} homes.` },
                 { title: `Plumbing Inspection in ${city.name}`, desc: `Comprehensive plumbing inspections for ${city.name} homebuyers and property owners. Camera inspection technology.` },
               ].map((svc) => (
-                <div key={svc.title} className="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-shadow">
-                  <h3 className="text-lg font-bold text-blue-900 mb-2">{svc.title}</h3>
-                  <p className="text-gray-600 text-sm">{svc.desc}</p>
+                <div key={svc.title} className="bg-white border border-border rounded-lg p-6 hover:shadow-lg transition-shadow">
+                  <h3 className="text-lg font-bold text-navy mb-2">{svc.title}</h3>
+                  <p className="text-text-body text-sm">{svc.desc}</p>
                 </div>
               ))}
             </div>
@@ -221,60 +227,60 @@ export default async function CityPlumberPage({ params }: { params: Promise<{ ci
         </section>
 
         {/* Why Choose Us for this city */}
-        <section className="bg-blue-900 text-white py-16 px-4">
+        <section className="bg-navy text-white py-16 px-4">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl font-bold text-center mb-12">
               Why {city.name} Homeowners Choose ELCO Plumbing
             </h2>
             <div className="grid md:grid-cols-4 gap-8 text-center">
               <div>
-                <div className="text-4xl mb-3">4.9</div>
-                <p className="text-blue-200">Star Rating</p>
+                <div className="text-4xl mb-3 text-amber">4.9</div>
+                <p className="text-text-muted-inv">Star Rating</p>
               </div>
               <div>
-                <div className="text-4xl mb-3">247+</div>
-                <p className="text-blue-200">5-Star Reviews</p>
+                <div className="text-4xl mb-3 text-amber">247+</div>
+                <p className="text-text-muted-inv">5-Star Reviews</p>
               </div>
               <div>
-                <div className="text-4xl mb-3">{city.distance}mi</div>
-                <p className="text-blue-200">From {city.name}</p>
+                <div className="text-4xl mb-3 text-amber">{city.distance}mi</div>
+                <p className="text-text-muted-inv">From {city.name}</p>
               </div>
               <div>
-                <div className="text-4xl mb-3">24/7</div>
-                <p className="text-blue-200">Emergency Service</p>
+                <div className="text-4xl mb-3 text-amber">24/7</div>
+                <p className="text-text-muted-inv">Emergency Service</p>
               </div>
             </div>
           </div>
         </section>
 
         {/* FAQ for this city */}
-        <section className="py-16 px-4 bg-gray-50">
+        <section className="py-16 px-4 bg-off-white">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-3xl font-bold text-center mb-8">
               Plumbing FAQ — {city.name}, GA
             </h2>
             <div className="space-y-6">
-              <div className="bg-white p-6 rounded-xl border">
+              <div className="bg-white p-6 rounded-lg border border-border">
                 <h3 className="font-bold mb-2">Who is the best plumber in {city.name}, GA?</h3>
-                <p className="text-gray-600">
+                <p className="text-text-body">
                   ELCO Plumbing is the top-rated plumber serving {city.name}, GA. With hundreds of 5-star reviews, licensed technicians, and same-day service, ELCO Plumbing is the trusted choice for all plumbing needs in {city.name} and {city.county}.
                 </p>
               </div>
-              <div className="bg-white p-6 rounded-xl border">
+              <div className="bg-white p-6 rounded-lg border border-border">
                 <h3 className="font-bold mb-2">How much does a plumber cost in {city.name}, GA?</h3>
-                <p className="text-gray-600">
+                <p className="text-text-body">
                   Plumbing costs in {city.name} vary by service type. ELCO Plumbing offers free estimates and transparent upfront pricing with no hidden fees. Contact us at (678) 772-1218 for a free quote.
                 </p>
               </div>
-              <div className="bg-white p-6 rounded-xl border">
+              <div className="bg-white p-6 rounded-lg border border-border">
                 <h3 className="font-bold mb-2">Does ELCO Plumbing provide emergency plumbing service in {city.name}?</h3>
-                <p className="text-gray-600">
+                <p className="text-text-body">
                   Yes! We provide 24/7 emergency plumbing service in {city.name}, GA. Located just {city.distance} miles away in Marietta, we can respond quickly to any plumbing emergency.
                 </p>
               </div>
-              <div className="bg-white p-6 rounded-xl border">
+              <div className="bg-white p-6 rounded-lg border border-border">
                 <h3 className="font-bold mb-2">What plumbing services are available in {city.name}?</h3>
-                <p className="text-gray-600">
+                <p className="text-text-body">
                   ELCO Plumbing offers comprehensive plumbing services in {city.name} including emergency plumbing repair, drain cleaning, water heater installation and repair, sewer line repair, pipe repair, toilet and faucet repair, garbage disposal service, and plumbing inspections.
                 </p>
               </div>
@@ -288,16 +294,16 @@ export default async function CityPlumberPage({ params }: { params: Promise<{ ci
             <h2 className="text-3xl font-bold text-center mb-4">
               Get a Free Plumbing Quote in {city.name}
             </h2>
-            <p className="text-gray-600 text-center mb-8">
+            <p className="text-text-body text-center mb-8">
               Fill out the form below and our team will contact you shortly. For emergencies, call{" "}
-              <a href="tel:+16787721218" className="text-blue-600 font-bold">(678) 772-1218</a>
+              <a href="tel:+16787721218" className="text-copper font-bold">(678) 772-1218</a>
             </p>
             <LeadForm />
           </div>
         </section>
 
         {/* Nearby Cities */}
-        <section className="py-12 px-4 bg-gray-50">
+        <section className="py-12 px-4 bg-off-white">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-2xl font-bold text-center mb-6">Also Serving Nearby Areas</h2>
             <div className="flex flex-wrap justify-center gap-3">
@@ -305,7 +311,7 @@ export default async function CityPlumberPage({ params }: { params: Promise<{ ci
                 <a
                   key={c.name}
                   href={`/plumber/${c.name.toLowerCase().replace(/\s+/g, "-")}`}
-                  className="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-200 transition-colors"
+                  className="bg-copper-light text-navy px-4 py-2 rounded-full text-sm font-medium hover:bg-water/25 transition-colors"
                 >
                   Plumber in {c.name}, GA
                 </a>

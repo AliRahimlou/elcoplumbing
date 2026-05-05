@@ -2,31 +2,33 @@
 
 :root {
   /* Primary */
-  --color-navy:          #0F1F3D;   /* deep navy — primary brand, hero bg, why-us bg */
-  --color-navy-mid:      #1A3260;   /* mid navy — header bg on scroll, card hover accents */
-  --color-navy-light:    #1E3A6E;   /* lighter navy — gradient end, borders on dark sections */
+  --color-navy:          #061B38;   /* ELCO badge navy */
+  --color-navy-mid:      #082D5F;   /* mid badge navy */
+  --color-navy-light:    #0B4F8A;   /* bright badge blue */
 
-  /* Accent */
-  --color-copper:        #B15F22;   /* warm copper — primary CTA buttons, accent bars */
-  --color-copper-hover:  #934613;   /* copper hover / pressed */
-  --color-copper-light:  #F5E6D3;   /* very light amber — tinted icon backgrounds on service cards */
-  --color-amber:         #F59E0B;   /* bright amber — star icons, highlights on dark bg */
+  /* Accent - keeps legacy copper token names for existing components */
+  --color-copper:        #D71920;   /* ELCO red */
+  --color-copper-hover:  #B51218;   /* red hover / pressed */
+  --color-copper-light:  #E8F7FC;   /* water tint */
+  --color-amber:         #FFD43B;   /* badge yellow */
+  --color-water:         #73D6F5;   /* water blue */
+  --color-water-dark:    #1385C5;   /* saturated water blue */
 
   /* Surface */
-  --color-off-white:     #F7F6F2;   /* page background, alternating section bg */
+  --color-off-white:     #F6FAFC;   /* page background, alternating section bg */
   --color-white:         #FFFFFF;   /* card surfaces */
-  --color-surface-alt:   #EEF0F5;   /* trust badge row, form section bg */
+  --color-surface-alt:   #EAF4F9;   /* trust badge row, form section bg */
 
   /* Text */
-  --color-text-primary:  #111827;   /* headings on light bg (slate-900 equivalent) */
-  --color-text-body:     #374151;   /* body copy on light bg */
-  --color-text-muted:    #6B7280;   /* captions, placeholder, meta */
+  --color-text-primary:  #061B38;   /* headings on light bg */
+  --color-text-body:     #263A50;   /* body copy on light bg */
+  --color-text-muted:    #62758A;   /* captions, placeholder, meta */
   --color-text-inverse:  #F1F5F9;   /* text on dark navy bg */
-  --color-text-muted-inv:#CBD5E1;   /* muted on dark bg */
+  --color-text-muted-inv:#C8E9F6;   /* muted on dark bg */
 
   /* Border */
-  --color-border:        #E2E8F0;   /* card borders, dividers */
-  --color-border-dark:   #2A4270;   /* borders on dark bg */
+  --color-border:        #D6E7F0;   /* card borders, dividers */
+  --color-border-dark:   #164A7A;   /* borders on dark bg */
 
   /* Feedback */
   --color-success:       #16A34A;   /* success state */
@@ -52,6 +54,8 @@
   --color-copper-hover:  var(--color-copper-hover);
   --color-copper-light:  var(--color-copper-light);
   --color-amber:         var(--color-amber);
+  --color-water:         var(--color-water);
+  --color-water-dark:    var(--color-water-dark);
   --color-off-white:     var(--color-off-white);
   --color-surface-alt:   var(--color-surface-alt);
   --color-text-primary:  var(--color-text-primary);

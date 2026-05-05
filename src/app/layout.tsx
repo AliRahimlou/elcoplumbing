@@ -17,6 +17,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://elcoplumbing.com"),
   title: {
     default: "ELCO Plumbing | Marietta GA | Licensed Plumber Near You",
     template: "%s | ELCO Plumbing Marietta GA",
@@ -53,12 +54,21 @@ export const metadata: Metadata = {
     locale: "en_US",
     siteName: "ELCO Plumbing",
     url: "https://elcoplumbing.com",
+    images: [
+      {
+        url: "/images/elco-cover.png",
+        width: 1040,
+        height: 1040,
+        alt: "ELCO Plumbing plumbers badge with phone number",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "ELCO Plumbing | #1 Plumber in Marietta GA",
     description:
       "Expert plumbing repair & service in Marietta, GA. Emergency plumbing, drain cleaning, water heater installation. Licensed & insured.",
+    images: ["/images/elco-cover.png"],
   },
   robots: {
     index: true,
