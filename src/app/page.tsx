@@ -1,48 +1,64 @@
+import React from "react";
 import LeadForm from "@/components/LeadForm";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ServiceCard from "@/components/ServiceCard";
+import HeroSection from "@/components/HeroSection";
+import TrustBadges from "@/components/TrustBadges";
+import StatsBand from "@/components/StatsBand";
+import WhyChooseUs from "@/components/WhyChooseUs";
+import TestimonialsBlock from "@/components/TestimonialsBlock";
+import {
+  EmergencyIcon,
+  DrainIcon,
+  WaterHeaterIcon,
+  SewerLineIcon,
+  PipeRepairIcon,
+  ToiletFaucetIcon,
+  GarbageDisposalIcon,
+  InspectionIcon,
+} from "@/components/icons/PlumbingIcons";
 
-const services = [
+const services: { title: string; description: string; icon: React.ReactNode }[] = [
   {
     title: "Emergency Plumbing Repair",
     description: "24/7 emergency plumbing service in Marietta, GA. Burst pipes, major leaks, sewer backups — we respond fast.",
-    icon: "🚨",
+    icon: <EmergencyIcon />,
   },
   {
     title: "Drain Cleaning",
     description: "Professional drain cleaning and clog removal for kitchens, bathrooms, and main sewer lines in the Marietta area.",
-    icon: "🔧",
+    icon: <DrainIcon />,
   },
   {
     title: "Water Heater Installation & Repair",
     description: "Expert water heater installation, repair, and replacement. Tank and tankless options available.",
-    icon: "🔥",
+    icon: <WaterHeaterIcon />,
   },
   {
     title: "Sewer Line Repair",
     description: "Advanced sewer line inspection, repair, and replacement using trenchless technology. Serving Marietta and surrounding areas.",
-    icon: "🏗️",
+    icon: <SewerLineIcon />,
   },
   {
     title: "Pipe Repair & Replacement",
     description: "Fix leaky, broken, or corroded pipes. Re-piping services for older homes in Cobb County and beyond.",
-    icon: "🔩",
+    icon: <PipeRepairIcon />,
   },
   {
     title: "Toilet & Faucet Repair",
     description: "Toilet installation, faucet repair, and fixture upgrades. Quality brands and professional installation.",
-    icon: "🚿",
+    icon: <ToiletFaucetIcon />,
   },
   {
     title: "Garbage Disposal Repair",
     description: "Garbage disposal installation, repair, and replacement. Same-day service available in Marietta, GA.",
-    icon: "♻️",
+    icon: <GarbageDisposalIcon />,
   },
   {
     title: "Plumbing Inspection",
     description: "Comprehensive plumbing inspections for homebuyers and property owners. Camera inspection available.",
-    icon: "🔍",
+    icon: <InspectionIcon />,
   },
 ];
 
@@ -105,68 +121,34 @@ export default function Home() {
   return (
     <>
       <Header />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageFaqSchema) }} />
-      <main>
-        {/* Hero Section */}
-        <section className="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 text-white py-20 px-4">
-          <div className="max-w-6xl mx-auto text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-              #1 Plumbing Repair & Service<br />
-              <span className="text-yellow-400">in Marietta, GA</span>
-            </h1>
-            <p className="text-xl md:text-2xl mb-4 text-blue-100 max-w-3xl mx-auto">
-              ELCO Plumbing — Your trusted licensed plumber serving
-              Marietta and all of Cobb County. Fast response, fair pricing, guaranteed work.
-            </p>
-            <p className="text-lg mb-8 text-blue-200">
-              Serving a 50-mile radius from 2520 Ruger Dr NE, Marietta, GA 30066
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="tel:+16787721218"
-                className="bg-yellow-500 hover:bg-yellow-400 text-black font-bold py-4 px-8 rounded-lg text-xl transition-colors shadow-lg"
-              >
-                Call Now: (678) 772-1218
-              </a>
-              <a
-                href="#get-quote"
-                className="bg-white hover:bg-gray-100 text-blue-900 font-bold py-4 px-8 rounded-lg text-xl transition-colors shadow-lg"
-              >
-                Get a Free Quote
-              </a>
-            </div>
-          </div>
-        </section>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageFaqSchema) }}
+      />
+      <main className="pb-16 md:pb-0">
+        {/* 1. Hero */}
+        <HeroSection />
 
-        {/* Trust Badges */}
-        <section className="bg-gray-50 py-8 px-4 border-b">
-          <div className="max-w-6xl mx-auto flex flex-wrap justify-center gap-8 text-center text-gray-700">
-            <div className="flex items-center gap-2">
-              <span className="text-3xl">✅</span>
-              <span className="font-semibold">Licensed & Insured</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-3xl">⭐</span>
-              <span className="font-semibold">4.9/5 Rating (247+ Reviews)</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-3xl">⚡</span>
-              <span className="font-semibold">Same-Day Service</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-3xl">💰</span>
-              <span className="font-semibold">Free Estimates</span>
-            </div>
-          </div>
-        </section>
+        {/* 2. Trust Badges */}
+        <TrustBadges />
 
-        {/* Services Section */}
-        <section className="py-16 px-4" id="services">
+        {/* 3. Stats Band */}
+        <StatsBand />
+
+        {/* 4. Services Grid */}
+        <section
+          className="bg-off-white py-20 px-4"
+          id="services"
+          aria-labelledby="services-heading"
+        >
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
+            <h2
+              id="services-heading"
+              className="font-display text-3xl md:text-4xl font-bold text-text-primary text-center"
+            >
               Professional Plumbing Services in Marietta, GA
             </h2>
-            <p className="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
+            <p className="text-text-body max-w-2xl mx-auto text-center mt-3 mb-12">
               From emergency repairs to routine maintenance, ELCO Plumbing provides comprehensive plumbing
               solutions for homes and businesses throughout the greater Marietta area.
             </p>
@@ -178,62 +160,54 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Why Choose Us */}
-        <section className="bg-blue-900 text-white py-16 px-4">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-              Why Marietta Chooses ELCO Plumbing
-            </h2>
-            <div className="grid md:grid-cols-3 gap-8">
-              <div className="text-center">
-                <div className="text-5xl mb-4">🏆</div>
-                <h3 className="text-xl font-bold mb-2">Top-Rated Plumber</h3>
-                <p className="text-blue-200">
-                  Consistently rated the best plumber in Marietta, GA with hundreds of 5-star reviews
-                  from satisfied customers across Cobb County.
-                </p>
-              </div>
-              <div className="text-center">
-                <div className="text-5xl mb-4">⏰</div>
-                <h3 className="text-xl font-bold mb-2">Fast Response Time</h3>
-                <p className="text-blue-200">
-                  Emergency plumbing problems can&apos;t wait. We offer same-day service and
-                  24/7 emergency response for urgent plumbing issues.
-                </p>
-              </div>
-              <div className="text-center">
-                <div className="text-5xl mb-4">💯</div>
-                <h3 className="text-xl font-bold mb-2">Satisfaction Guaranteed</h3>
-                <p className="text-blue-200">
-                  Every job backed by our satisfaction guarantee. Upfront pricing with no hidden fees.
-                  Licensed, bonded, and fully insured.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* 5. Why Choose Us */}
+        <WhyChooseUs />
 
-        {/* Lead Form Section */}
-        <section className="py-16 px-4 bg-gray-50" id="get-quote">
+        {/* 6. Testimonials */}
+        <TestimonialsBlock />
+
+        {/* 7. Lead Form */}
+        <section
+          className="bg-navy py-20 px-4"
+          id="get-quote"
+          aria-labelledby="quote-heading"
+        >
           <div className="max-w-2xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
+            <h2
+              id="quote-heading"
+              className="font-display text-3xl md:text-4xl font-bold text-white text-center mb-3"
+            >
               Request a Free Plumbing Quote
             </h2>
-            <p className="text-gray-600 text-center mb-8">
-              Fill out the form below and we&apos;ll get back to you within minutes. Emergency? Call us directly at{" "}
-              <a href="tel:+16787721218" className="text-blue-600 font-bold">(678) 772-1218</a>
+            <p className="text-text-muted-inv text-center mb-10 max-w-xl mx-auto">
+              Fill out the form below and we&apos;ll get back to you within minutes.
             </p>
+
+            {/* Urgency badge */}
+            <div className="flex items-center justify-center gap-2 mb-6">
+              <span className="inline-flex items-center gap-2 bg-copper/20 border border-copper/40 text-amber text-sm font-semibold px-4 py-2 rounded-full">
+                Emergency? Call now — (678) 772-1218
+              </span>
+            </div>
+
             <LeadForm />
           </div>
         </section>
 
-        {/* Service Areas */}
-        <section className="py-16 px-4" id="areas">
+        {/* 8. Service Areas */}
+        <section
+          className="bg-off-white py-20 px-4"
+          id="areas"
+          aria-labelledby="areas-heading"
+        >
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
+            <h2
+              id="areas-heading"
+              className="font-display text-3xl md:text-4xl font-bold text-text-primary text-center mb-4"
+            >
               Plumbing Service Areas — 50 Mile Radius from Marietta, GA
             </h2>
-            <p className="text-gray-600 text-center mb-8">
+            <p className="text-text-body text-center mb-8 max-w-2xl mx-auto">
               ELCO Plumbing proudly serves Marietta and all surrounding
               communities within a 50-mile radius. If you need a plumber, we&apos;re here.
             </p>
@@ -242,7 +216,7 @@ export default function Home() {
                 <a
                   key={area}
                   href={`/plumber/${area.toLowerCase().replace(/\s+/g, "-")}`}
-                  className="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-200 transition-colors"
+                  className="bg-white border border-border text-text-body text-sm font-medium px-4 py-2 rounded-full hover:border-copper hover:text-copper hover:shadow-sm transition-all duration-150 min-h-[36px] inline-flex items-center"
                 >
                   {area}, GA
                 </a>
@@ -251,49 +225,131 @@ export default function Home() {
           </div>
         </section>
 
-        {/* FAQ Section for SEO */}
-        <section className="py-16 px-4 bg-gray-50" id="faq">
+        {/* 9. FAQ */}
+        <section
+          className="bg-white py-20 px-4"
+          id="faq"
+          aria-labelledby="faq-heading"
+        >
           <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl font-bold text-center mb-8">
+            <h2
+              id="faq-heading"
+              className="font-display text-3xl md:text-4xl font-bold text-text-primary text-center mb-10"
+            >
               Frequently Asked Questions — Plumbing Services Marietta GA
             </h2>
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-bold mb-2">What plumbing services do you offer in Marietta, GA?</h3>
-                <p className="text-gray-600">
+
+            <div>
+              <details className="group border-b border-border last:border-b-0">
+                <summary className="flex items-center justify-between py-5 cursor-pointer list-none text-text-primary font-semibold font-display text-base md:text-lg select-none gap-4">
+                  <span>What plumbing services do you offer in Marietta, GA?</span>
+                  <svg
+                    className="w-5 h-5 text-copper shrink-0 transition-transform duration-200 group-open:rotate-180"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </summary>
+                <div className="pb-5 text-text-body text-sm leading-relaxed pr-8">
                   ELCO Plumbing provides comprehensive plumbing services including emergency plumbing repair, drain cleaning,
                   water heater installation and repair, sewer line repair, pipe repair and replacement, toilet and faucet
                   repair, garbage disposal repair, and plumbing inspections throughout Marietta, GA and surrounding areas.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold mb-2">Do you offer emergency plumbing service in Marietta?</h3>
-                <p className="text-gray-600">
+                </div>
+              </details>
+
+              <details className="group border-b border-border last:border-b-0">
+                <summary className="flex items-center justify-between py-5 cursor-pointer list-none text-text-primary font-semibold font-display text-base md:text-lg select-none gap-4">
+                  <span>Do you offer emergency plumbing service in Marietta?</span>
+                  <svg
+                    className="w-5 h-5 text-copper shrink-0 transition-transform duration-200 group-open:rotate-180"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </summary>
+                <div className="pb-5 text-text-body text-sm leading-relaxed pr-8">
                   Yes! ELCO Plumbing offers 24/7 emergency plumbing service in Marietta, GA and within a 50-mile radius.
                   We understand that plumbing emergencies can&apos;t wait. Call (678) 772-1218 for immediate assistance.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold mb-2">How much does a plumber cost in Marietta, GA?</h3>
-                <p className="text-gray-600">
+                </div>
+              </details>
+
+              <details className="group border-b border-border last:border-b-0">
+                <summary className="flex items-center justify-between py-5 cursor-pointer list-none text-text-primary font-semibold font-display text-base md:text-lg select-none gap-4">
+                  <span>How much does a plumber cost in Marietta, GA?</span>
+                  <svg
+                    className="w-5 h-5 text-copper shrink-0 transition-transform duration-200 group-open:rotate-180"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </summary>
+                <div className="pb-5 text-text-body text-sm leading-relaxed pr-8">
                   Plumbing costs vary by service type. ELCO Plumbing offers free estimates and upfront pricing with no hidden fees.
                   We are competitively priced and offer the best value for professional plumbing services in the Marietta area.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold mb-2">What areas do you serve?</h3>
-                <p className="text-gray-600">
+                </div>
+              </details>
+
+              <details className="group border-b border-border last:border-b-0">
+                <summary className="flex items-center justify-between py-5 cursor-pointer list-none text-text-primary font-semibold font-display text-base md:text-lg select-none gap-4">
+                  <span>What areas do you serve?</span>
+                  <svg
+                    className="w-5 h-5 text-copper shrink-0 transition-transform duration-200 group-open:rotate-180"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </summary>
+                <div className="pb-5 text-text-body text-sm leading-relaxed pr-8">
                   We serve Marietta, Kennesaw, Roswell, Alpharetta, Smyrna, Acworth, Woodstock, Sandy Springs, Dunwoody,
                   and all communities within 50 miles of our location at 2520 Ruger Dr NE, Marietta, GA 30066.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold mb-2">Are you a licensed plumber in Georgia?</h3>
-                <p className="text-gray-600">
+                </div>
+              </details>
+
+              <details className="group border-b border-border last:border-b-0">
+                <summary className="flex items-center justify-between py-5 cursor-pointer list-none text-text-primary font-semibold font-display text-base md:text-lg select-none gap-4">
+                  <span>Are you a licensed plumber in Georgia?</span>
+                  <svg
+                    className="w-5 h-5 text-copper shrink-0 transition-transform duration-200 group-open:rotate-180"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </summary>
+                <div className="pb-5 text-text-body text-sm leading-relaxed pr-8">
                   Yes, ELCO Plumbing is fully licensed, bonded, and insured in the state of Georgia.
                   Our plumbers are trained professionals with years of experience in residential and commercial plumbing.
-                </p>
-              </div>
+                </div>
+              </details>
             </div>
           </div>
         </section>

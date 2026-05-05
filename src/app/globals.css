@@ -1,22 +1,110 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primary */
+  --color-navy:          #0F1F3D;   /* deep navy — primary brand, hero bg, why-us bg */
+  --color-navy-mid:      #1A3260;   /* mid navy — header bg on scroll, card hover accents */
+  --color-navy-light:    #1E3A6E;   /* lighter navy — gradient end, borders on dark sections */
+
+  /* Accent */
+  --color-copper:        #B15F22;   /* warm copper — primary CTA buttons, accent bars */
+  --color-copper-hover:  #934613;   /* copper hover / pressed */
+  --color-copper-light:  #F5E6D3;   /* very light amber — tinted icon backgrounds on service cards */
+  --color-amber:         #F59E0B;   /* bright amber — star icons, highlights on dark bg */
+
+  /* Surface */
+  --color-off-white:     #F7F6F2;   /* page background, alternating section bg */
+  --color-white:         #FFFFFF;   /* card surfaces */
+  --color-surface-alt:   #EEF0F5;   /* trust badge row, form section bg */
+
+  /* Text */
+  --color-text-primary:  #111827;   /* headings on light bg (slate-900 equivalent) */
+  --color-text-body:     #374151;   /* body copy on light bg */
+  --color-text-muted:    #6B7280;   /* captions, placeholder, meta */
+  --color-text-inverse:  #F1F5F9;   /* text on dark navy bg */
+  --color-text-muted-inv:#CBD5E1;   /* muted on dark bg */
+
+  /* Border */
+  --color-border:        #E2E8F0;   /* card borders, dividers */
+  --color-border-dark:   #2A4270;   /* borders on dark bg */
+
+  /* Feedback */
+  --color-success:       #16A34A;   /* success state */
+  --color-success-bg:    #F0FDF4;
+  --color-error:         #DC2626;   /* error state */
+  --color-error-bg:      #FEF2F2;
+
+  /* Legacy: keep --background / --foreground for any code that references them */
+  --background: var(--color-off-white);
+  --foreground: var(--color-text-primary);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
-}
+  --color-background:    var(--background);
+  --color-foreground:    var(--foreground);
+  --font-display:        var(--font-plus-jakarta);
+  --font-sans:           var(--font-inter);
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  /* Expose tokens to Tailwind utility classes */
+  --color-navy:          var(--color-navy);
+  --color-navy-mid:      var(--color-navy-mid);
+  --color-copper:        var(--color-copper);
+  --color-copper-hover:  var(--color-copper-hover);
+  --color-copper-light:  var(--color-copper-light);
+  --color-amber:         var(--color-amber);
+  --color-off-white:     var(--color-off-white);
+  --color-surface-alt:   var(--color-surface-alt);
+  --color-text-primary:  var(--color-text-primary);
+  --color-text-body:     var(--color-text-body);
+  --color-text-muted:    var(--color-text-muted);
+  --color-text-inverse:  var(--color-text-inverse);
+  --color-text-muted-inv:var(--color-text-muted-inv);
+  --color-border:        var(--color-border);
+  --color-success:       var(--color-success);
+  --color-success-bg:    var(--color-success-bg);
+  --color-error:         var(--color-error);
+  --color-error-bg:      var(--color-error-bg);
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-off-white);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+/* Focus ring — consistent, WCAG-visible */
+*:focus-visible {
+  outline: 2px solid var(--color-copper);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Transition defaults */
+.transition-base {
+  transition: all 150ms ease;
+}
+
+/* Fade-in animation for section entry */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.45s ease both;
+}
+
+/* Remove default details/summary marker */
+details summary::-webkit-details-marker { display: none; }
+details summary::marker { content: ""; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
