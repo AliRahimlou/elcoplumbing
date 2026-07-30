@@ -34,7 +34,7 @@ function getTransporter() {
 
 // Send notification for a single lead (used by contact form)
 export async function sendLeadNotification(lead: Lead): Promise<boolean> {
-  const message = `NEW LEAD!\nName: ${lead.name}\nPhone: ${lead.phone}\nService: ${lead.service_needed}\nEmail: ${lead.email || "N/A"}\nAddress: ${lead.address || "N/A"}`;
+  const message = `NEW LEAD!\nName: ${lead.name}\nPhone: ${lead.phone}\nService: ${lead.service_needed}\nEmail: ${lead.email || "N/A"}\nAddress: ${lead.address || "N/A"}\nIssue: ${lead.message || "N/A"}`;
 
   if (!SMTP_USER || !SMTP_PASS) {
     console.log("SMS not configured. Lead:", lead.name);
