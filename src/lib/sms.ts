@@ -22,6 +22,8 @@ const OWNER_PHONE = (() => {
 const CARRIER = process.env.CARRIER || "verizon";
 const SMTP_USER = process.env.SMTP_USER;
 const SMTP_PASS = process.env.SMTP_PASS;
+const LEAD_NOTIFICATION_EMAIL =
+  process.env.LEAD_NOTIFICATION_EMAIL || "arshiarahimlou@icloud.com";
 
 function getTransporter() {
   return nodemailer.createTransport({
@@ -43,11 +45,11 @@ export async function sendLeadNotification(lead: Lead): Promise<boolean> {
   const transporter = getTransporter();
   let sent = false;
 
-  // Email to Gmail
+  // Email the configured lead recipient
   try {
     await transporter.sendMail({
       from: SMTP_USER,
-      to: SMTP_USER,
+      to: LEAD_NOTIFICATION_EMAIL,
       subject: `New Lead: ${lead.name}`,
       text: message,
     });
